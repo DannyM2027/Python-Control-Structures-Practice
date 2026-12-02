@@ -24,7 +24,16 @@ How to use this file:
 #   60 to 69    -> "D"
 #   below 60    -> "F"
 def grade_letter(score):
-    pass
+    if score >= 90:
+    return "A"
+elif score >= 80:
+    return "B"
+elif score >= 70:
+    return "C"
+elif score >= 60:
+    return "D"
+else:
+    return "F"
 
 
 # Exercise 1.2
