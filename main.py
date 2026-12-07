@@ -101,7 +101,8 @@ def total_until_negative(nums):
 # Conceptual question: The loop in countdown would run forever if you forgot
 # to update the counter. What is the name for the variable that controls
 # when a while loop stops? Write your answer below.
-# Your answer:
+# Your answer: loop control variable
+
 
 
 # =====================================================================
@@ -113,14 +114,17 @@ def total_until_negative(nums):
 # list of the even numbers from 0 up to n (inclusive if n is even).
 # Use range() with a step. Example: even_numbers(6) returns [0, 2, 4, 6].
 def even_numbers(n):
-    pass
+    def even_numbers(n):
+    return list(range(0, n + 1, 2))
 
 
 # Exercise 3.2
 # Write a function called print_multiples_of_three that prints every multiple
 # of 3 from 3 through 30, one per line. Use range(start, stop, step).
 def print_multiples_of_three():
-    pass
+    def print_multiples_of_three():
+    for number in range(3, 31, 3):
+        print(number)
 
 
 # Exercise 3.3
@@ -132,7 +136,8 @@ def print_multiples_of_three():
 # Use enumerate(). Remember that enumerate() starts counting at 0,
 # so you will need to add 1 to the index.
 def print_numbered_list(items):
-    pass
+    for index, item in enumerate(items):
+        print(f"{index + 1}. {item}")
 
 
 # Exercise 3.4
@@ -142,7 +147,9 @@ def print_numbered_list(items):
 # Example: {"Ana": 95, "Ben": 82} prints both lines and returns "Ana".
 # Use .items() to get both the key and the value.
 def highest_scorer(scores):
-    pass
+    for name, score in scores.items():
+        print(name, score)
+    return max(scores, key=scores.get)
 
 
 # Exercise 3.5
@@ -150,7 +157,7 @@ def highest_scorer(scores):
 #     d = {"red": 1, "blue": 2}
 #     for k in d:
 #         print(k)
-# Your answer:
+# Your answer: red and blue
 
 
 # =====================================================================
@@ -162,7 +169,10 @@ def highest_scorer(scores):
 # and returns the index of the first negative number. If there is no negative
 # number, return -1. Use return inside the loop.
 def index_of_first_negative(nums):
-    pass
+     for index, num in enumerate(nums):
+        if num < 0:
+            return index
+    return -1
 
 
 # Exercise 4.2
@@ -170,7 +180,10 @@ def index_of_first_negative(nums):
 # each character that is NOT a vowel (a, e, i, o, u), one per line.
 # Use continue to skip the vowels.
 def print_without_vowels(word):
-    pass
+    for char in word:
+        if char.lower() in "aeiou":
+            continue
+        print(char)
 
 
 # Exercise 4.3
@@ -180,14 +193,18 @@ def print_without_vowels(word):
 # Hint: this needs a nested for loop. Use return as soon as you find a pair.
 # Example: has_pair_with_sum([2, 7, 11], 9) returns True (2 + 7 = 9).
 def has_pair_with_sum(nums, target):
-    pass
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return True
+    return False
 
 
 # Exercise 4.4
 # Conceptual question: In the nested loop from Exercise 4.3, if you used break
 # instead of return when you found a pair, what would happen? Would the
 # function still return the right answer? Write your answer below.
-# Your answer:
+# Your answer: return false
 
 
 # =====================================================================
